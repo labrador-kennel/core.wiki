@@ -37,13 +37,20 @@ no additional listeners will be invoked for that event.
 The following are events triggered by a Labrador\Engine, in order, every time `run()` is executed.
 
 1. `Labrador\Event\PluginBootEvent`
+    An event triggered before any of your application code is executed. This gives plugins an
+    opportunity to register event listeners, wire up services, and perform any other startup
+    task the plugin may require.
 
 2. `Labrador\Event\AppExecuteEvent`
+    An event triggered when Labrador is finished starting up and booting all plugins. Your
+    application's logic should kick in at this point.
 
 3. `Labrador\Event\PluginCleanupEvent`
+    An event triggered after the application has finished executing. This gives your application
+    and plugins an opporutnity to perform any cleanup tasks that should happen at the end of a
+    request. This event will trigger even if an exception is thrown.
 
-There's a 4th event that could be triggered if an exception is thrown during the invocation
-of `Labrador\Engine::run()`:
-
-4. `Labrador\Event\ExceptionThrownEvent`
+4. `Labrador\Event\ExceptionThrownEvent`*
+    This event is not guaranteed to be triggered on every request. It is only triggered if an
+    exception is thrown at any point during the processing of `Labrador\Engine::run()`.
 
