@@ -22,9 +22,10 @@ triggered events match the following method signature:
 ```php
 <?php
 
-$listener = function(Labrador\Event\Event $event, Labrador\Engine $engine) {
-};
+$listener = function(Labrador\Event\Event $event, Labrador\Engine $engine) {};
 ```
+
+The specific type of `Labrador\Event\Event` object passed for each event is detailed below.
 
 #### Stopping event propagation
 
@@ -36,21 +37,35 @@ no additional listeners will be invoked for that event.
 
 The following are events triggered by a Labrador\Engine, in order, every time `run()` is executed.
 
-1. `Labrador\Event\PluginBootEvent`
-    An event triggered before any of your application code is executed. This gives plugins an
-    opportunity to register event listeners, wire up services, and perform any other startup
-    task the plugin may require.
+#### labrador.environment_initialize
+Event Type: `Labrador\Event\EnvironmentInitializeEvent`
 
-2. `Labrador\Event\AppExecuteEvent`
-    An event triggered when Labrador is finished starting up and booting all plugins. Your
-    application's logic should kick in at this point.
+An event triggered before any plugins are booted or non-Labrador services added to the container.
+This event gives you an opportunity to perform environment specific actions or validations
+that the environment is sufficient for your application.
 
-3. `Labrador\Event\PluginCleanupEvent`
-    An event triggered after the application has finished executing. This gives your application
-    and plugins an opporutnity to perform any cleanup tasks that should happen at the end of a
-    request. This event will trigger even if an exception is thrown.
+#### labrador.plugin_boot
+Event Type: `Labrador\Event\PluginBootEvent`
 
-4. `Labrador\Event\ExceptionThrownEvent`*
-    This event is not guaranteed to be triggered on every request. It is only triggered if an
-    exception is thrown at any point during the processing of `Labrador\Engine::run()`.
+An event that gives plugins an opportunity to register event listeners, wire up services, and perform
+any other startup task the plugin may require.
+
+#### labrador.application_execute
+Event Type: `Labrador\Event\AppExecuteEvent`
+
+An event triggered when Labrador is finished starting up and booting all plugins. Your
+application's logic should kick in at this point.
+
+#### labrador.plugin_cleanup
+Event Type: `Labrador\Event\PluginCleanupEvent`
+
+An event triggered after the application has finished executing. This gives your application
+and plugins an opporutnity to perform any cleanup tasks that should happen at the end of a
+request. This event will trigger even if an exception is thrown.
+
+#### labrador.exception_thrown
+Event Type: `Labrador\Event\ExceptionThrownEvent`
+
+This event is not guaranteed to be triggered on every request. It is only triggered if an
+exception is thrown at any point during the processing of `Labrador\Engine::run()`.
 
