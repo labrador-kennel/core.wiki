@@ -1,5 +1,3 @@
-## Events
-
 Events are at the heart of the functionality provided by Labrador; plugins are booted, exceptions are handled,
 and your app is executed based off of triggered events. To fully grok Labrador it is important to know how
 Labrador's event system works and how events are triggered.
@@ -10,7 +8,7 @@ Labrador's event system works and how events are triggered.
 
 ### Overview
 
-Events are triggered using [Evenement](), an extremely simplistic event emitter. Labrador tacks on a couple
+Events are triggered using [Evenement](https://github.com/igorw/evenement), an extremely simplistic event emitter. Labrador tacks on a couple
 additional features to provide some additional functionality.
 
 #### Standardized event listener arguments
